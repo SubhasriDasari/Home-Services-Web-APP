@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Home - ServiceHub{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-inner container">
+    <h1>Find trusted home service professionals near you</h1>
+    <form method="get" action="/providers" class="search-form">
+      <input name="category" placeholder="Search service (e.g., Plumbing, Cleaning)" />
+      <button type="submit">Search</button>
+    </form>
+  </div>
+</section>
+
+<section class="section categories container">
+  <h2>Popular Categories</h2>
+  <div class="grid">
+    {% for cat in categories %}
+      <div class="card category-card">
+        <div class="cat-icon">{{ cat.icon }}</div>
+        <h3>{{ cat.name }}</h3>
+        <p class="muted">{{ cat.description }}</p>
+        <a href="/providers?category={{ cat.name }}" class="btn-small">View Providers</a>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section featured-providers container">
+  <h2>Featured Providers</h2>
+  <div class="grid">
+    {% for p in providers %}
+      <div class="card provider-card">
+        <h3>{{ p.business_name or p.user.first_name + ' ' + p.user.last_name }}</h3>
+        <p class="muted">{{ p.specialty }}</p>
+        <p>Rating: {{ p.rating }} • ₹{{ p.hourly_rate }} / hr</p>
+        <a href="/booking/{{ p.id }}" class="btn-small">Book Now</a>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

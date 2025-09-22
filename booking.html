@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Book Service - ServiceHub{% endblock %}
+
+{% block content %}
+<section class="section container">
+  <h2>Book a Service</h2>
+
+  {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+  {% endif %}
+
+  <div class="card booking-card">
+    <h3>{{ provider.business_name or provider_user.first_name + ' ' + provider_user.last_name }}</h3>
+    <p class="muted">{{ provider.specialty }}</p>
+    <p>Rate: ₹{{ provider.hourly_rate }} / hr</p>
+
+    <form method="post" action="/booking/{{ provider.id }}" class="stack">
+      <label>Service type
+        <input type="text" name="service_type" required value="{{ provider.specialty }}" />
+      </label>
+
+      <label>Description (optional)
+        <textarea name="description"></textarea>
+      </label>
+
+      <label>Scheduled date
+        <input type="date" name="scheduled_date" required />
+      </label>
+
+      <label>Time
+        <input type="time" name="time_slot" required />
+      </label>
+
+      <label>Estimated cost (numeric)
+        <input type="number" step="0.01" name="estimated_cost" required />
+      </label>
+
+      <button type="submit" class="btn">Confirm Booking</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

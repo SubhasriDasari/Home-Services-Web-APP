@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{% block title %}ServiceHub{% endblock %}</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="brand" href="/">ServiceHub</a>
+
+      <button id="navToggle" class="nav-toggle" aria-label="Toggle navigation">☰</button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="/services">Services</a>
+        <a href="/providers">Providers</a>
+        {% if current_user %}
+          <a href="/dashboard">Dashboard</a>
+          <span class="nav-user">Hi, {{ current_user.first_name }}</span>
+          <a href="/logout" class="btn-ghost">Logout</a>
+        {% else %}
+          <a href="/login" class="btn">Login</a>
+          <a href="/register" class="btn-outline">Register</a>
+        {% endif %}
+      </div>
+    </nav>
+  </header>
+
+  <main class="container content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="copyYear"></span> ServiceHub — All rights reserved.</p>
+      <small>Built with ❤️</small>
+    </div>
+  </footer>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>

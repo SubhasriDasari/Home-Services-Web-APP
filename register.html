@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Register - ServiceHub{% endblock %}
+
+{% block content %}
+<div class="auth-wrap container">
+  <div class="auth-card">
+    <h2>Create an account</h2>
+
+    {% if error %}
+      <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="/register" class="stack">
+      <label>First name
+        <input type="text" name="first_name" required />
+      </label>
+
+      <label>Last name
+        <input type="text" name="last_name" required />
+      </label>
+
+      <label>Email
+        <input type="email" name="email" required />
+      </label>
+
+      <label>Password
+        <input type="password" name="password" required />
+      </label>
+
+      <label>Phone (optional)
+        <input type="text" name="phone" />
+      </label>
+
+      <label>User type
+        <select name="user_type" required>
+          <option value="customer">Customer</option>
+          <option value="provider">Service Provider</option>
+        </select>
+      </label>
+
+      <button type="submit" class="btn">Register</button>
+    </form>
+
+    <p class="muted">Already registered? <a href="/login">Login</a></p>
+  </div>
+</div>
+{% endblock %}

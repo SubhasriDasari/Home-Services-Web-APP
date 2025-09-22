@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Login - ServiceHub{% endblock %}
+
+{% block content %}
+<div class="auth-wrap container">
+  <div class="auth-card">
+    <h2>Login</h2>
+
+    {% if error %}
+      <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="/login" class="stack">
+      <label>Email
+        <input type="email" name="email" required />
+      </label>
+
+      <label>Password
+        <input type="password" name="password" required />
+      </label>
+
+      <button type="submit" class="btn">Login</button>
+    </form>
+
+    <p class="muted">Don't have an account? <a href="/register">Register</a></p>
+  </div>
+</div>
+{% endblock %}

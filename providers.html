@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Providers - ServiceHub{% endblock %}
+
+{% block content %}
+<section class="section container">
+  <h2>Providers{% if selected_category %} — {{ selected_category }}{% endif %}</h2>
+
+  <div class="grid">
+    {% if providers %}
+      {% for p in providers %}
+        <div class="card provider-card">
+          <h3>{{ p.business_name or p.user.first_name + ' ' + p.user.last_name }}</h3>
+          <p class="muted">{{ p.specialty }}</p>
+          <p class="small">{{ p.experience }}</p>
+          <p>Rating: {{ p.rating }} • ₹{{ p.hourly_rate }} / hr</p>
+          <p class="small">Location: {{ p.location }}</p>
+          <a href="/booking/{{ p.id }}" class="btn-small">Book</a>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>No providers found.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - ServiceHub{% endblock %}
+
+{% block content %}
+<section class="section container">
+  <h2>
+    {% if current_user.user_type == 'provider' %}
+      Provider Dashboard
+    {% else %}
+      Your Dashboard
+    {% endif %}
+  </h2>
+
+  <p class="muted">Welcome back, {{ current_user.first_name }}!</p>
+
+  <div class="card">
+    <h3>Your Bookings</h3>
+
+    {% if bookings %}
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>With</th>
+            <th>When</th>
+            <th>Status</th>
+            <th>Cost</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for b in bookings %}
+            <tr>
+              <td>{{ b.service_type }}</td>
+
+              {% if current_user.user_type == 'customer' %}
+                <td>{{ b.provider.business_name or (b.provider_user.first_name + ' ' + b.provider_user.last_name) }}</td>
+              {% else %}
+                <td>{{ b.customer.first_name }} {{ b.customer.last_name }}</td>
+              {% endif %}
+
+              <td>{{ b.scheduled_date.strftime("%Y-%m-%d %H:%M") }}</td>
+              <td>{{ b.status }}</td>
+              <td>{{ b.estimated_cost or "-" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No bookings yet.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
